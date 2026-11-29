@@ -186,11 +186,13 @@ export interface Offer {
   priceNote?: Price;
 }
 
-export type ProjectVisual = "debatium" | "ignobles" | "adn";
+export type ProjectVisual = "debatium" | "ignobles" | "adn" | "maquette";
 
 export interface Project {
   id: string;
   visual: ProjectVisual;
+  /** Étiquette à côté du nom (ex. « Maquette » pour un projet non réalisé). */
+  label?: string;
   name: string;
   /** Client · lieu · nature du projet. */
   meta: string;

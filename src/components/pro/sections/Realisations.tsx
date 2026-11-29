@@ -4,6 +4,7 @@ import { Button } from "../Button";
 import { Container } from "../Container";
 import { cx } from "../cx";
 import { Section } from "../Section";
+import { Tag } from "../Tag";
 import { WorkTrack } from "./WorkTrack";
 import { Words } from "../Words";
 
@@ -14,12 +15,31 @@ import { Words } from "../Words";
    mention « outil interne »). Cartes de 316 px en mobile, 880 px en desktop
    (réduites entre les deux pour qu'on devine le projet suivant).
    Les positions des captures sont en % des boîtes Figma (316 × 210 en
-   mobile, 880 × 500 à partir de 768). */
+   mobile, 880 × 500 à partir de 768).
+
+   Netteté : les captures sont en double résolution, servies en qualité 90
+   (next.config.ts, images.qualities). Debatium et ADN ont été agrandies ×2
+   (sources d'origine trop petites) : ADN par super-résolution (EDSR),
+   Debatium par un mélange EDSR / Lanczos, qui évite d'abîmer les petits
+   textes. Une nouvelle capture en ×2 de l'outil restera plus nette. */
 
 const CARD_W = "w-[316px] md:w-[min(880px,calc(100vw-160px))]";
 
 /** Faux navigateur : barre à pastilles + capture. */
-function Browser({ domain, src, alt, className }: { domain?: string; src: string; alt: string; className: string }) {
+function Browser({
+  domain,
+  src,
+  alt,
+  className,
+  aspect = "aspect-[1.6]",
+}: {
+  domain?: string;
+  src: string;
+  alt: string;
+  className: string;
+  /** Proportions de la zone de capture (1,6:1 par défaut). */
+  aspect?: string;
+}) {
   return (
     <div className={cx("absolute flex flex-col overflow-hidden bg-[#edebe3] shadow-[0_18px_40px_rgb(0_0_0/0.28)]", className)}>
       <div className="flex h-4 shrink-0 items-center gap-[3px] px-1.5 md:h-[30px] md:gap-1.5 md:px-3">
@@ -30,8 +50,8 @@ function Browser({ domain, src, alt, className }: { domain?: string; src: string
           {domain ? <span className="hidden font-body text-xs leading-[14px] text-ink-3 md:inline">{domain}</span> : null}
         </span>
       </div>
-      <div className="relative aspect-[1.6] w-full">
-        <Image src={src} alt={alt} fill sizes="(min-width: 768px) 740px, 280px" className="object-cover object-top" />
+      <div className={cx("relative w-full", aspect)}>
+        <Image src={src} alt={alt} fill quality={90} sizes="(min-width: 768px) 740px, 280px" className="object-cover object-top" />
       </div>
     </div>
   );
@@ -44,7 +64,7 @@ function Visual({ project }: { project: Project }) {
     return (
       <div className={cx(box, "flex items-center justify-center bg-sage")}>
         <div className="relative aspect-[600/449] h-[84%] overflow-hidden rounded-md shadow-[0_18px_40px_rgb(0_0_0/0.35)] md:h-[90%] md:rounded-[10px]">
-          <Image src="/pro/projets/debatium.webp" alt={project.alt} fill sizes="(min-width: 768px) 600px, 236px" className="object-cover" />
+          <Image src="/pro/projets/debatium-2x.webp" alt={project.alt} fill quality={90} sizes="(min-width: 768px) 600px, 236px" className="object-cover" />
         </div>
       </div>
     );
@@ -69,11 +89,26 @@ function Visual({ project }: { project: Project }) {
     );
   }
 
+  if (project.visual === "maquette") {
+    // Maquette non réalisée, anonymisée (voir content/fr.ts) : barre d'adresse vide.
+    return (
+      <div className={cx(box, "bg-paper-inset")}>
+        <Browser
+          src="/pro/projets/maquette-immobilier.webp"
+          alt={project.alt}
+          // Fenêtre aux proportions exactes de la capture : rien n'est rogné.
+          aspect="aspect-[1440/820]"
+          className="top-[10.5%] left-[5.7%] w-[88.6%] rounded-[7px] md:top-[8%] md:left-[8%] md:w-[84%] md:rounded-xl"
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={cx(box, "bg-ochre-soft")}>
       <Browser
         domain={project.domain}
-        src="/pro/projets/adn-desktop.webp"
+        src="/pro/projets/adn-desktop-2x.webp"
         alt={project.alt}
         className="top-[10.5%] left-[5.7%] w-[88.6%] rounded-[7px] md:top-[8%] md:left-[8%] md:w-[84%] md:rounded-xl"
       />
@@ -87,9 +122,12 @@ function ProjectCard({ project, external }: { project: Project; external: string
       <Visual project={project} />
       <div className="flex flex-col gap-2.5 md:flex-row md:items-start md:gap-10">
         <div className="flex flex-1 flex-col gap-1.5 md:gap-2">
-          <h3 className="display text-[24px] leading-[29px] tracking-[-0.015em] text-paper md:text-[34px] md:leading-10">
-            {project.name}
-          </h3>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <h3 className="display text-[24px] leading-[29px] tracking-[-0.015em] text-paper md:text-[34px] md:leading-10">
+              {project.name}
+            </h3>
+            {project.label ? <Tag>{project.label}</Tag> : null}
+          </div>
           <p className="font-body text-sm leading-[18px] font-semibold text-sage-200">{project.meta}</p>
           <p className="body-sm md:body-md text-sage-050">{project.text}</p>
         </div>

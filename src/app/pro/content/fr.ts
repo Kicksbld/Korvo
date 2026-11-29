@@ -108,7 +108,7 @@ const fr: ProContent = {
   },
   work: {
     title: "Mes réalisations.",
-    intro: ["Deux clients près d'Annecy, trois projets.", "Faites défiler pour les découvrir."],
+    intro: ["Deux clients près d'Annecy, trois projets, et une maquette.", "Faites défiler pour les découvrir."],
     trackLabel: "Projets",
     prev: "Projet précédent",
     next: "Projet suivant",
@@ -132,6 +132,18 @@ const fr: ProContent = {
         alt: "Page d'accueil de lesignobles.com, sur ordinateur et sur téléphone.",
         domain: "lesignobles.com",
         link: { href: "https://www.lesignobles.com/", label: "lesignobles.com" },
+      },
+      {
+        // Maquette réelle d'un projet non signé, anonymisée (marque et
+        // coordonnées fictives) : jamais présentée comme un client.
+        id: "maquette-immobilier",
+        visual: "maquette",
+        label: "Maquette",
+        name: "Agence immobilière",
+        meta: "Gestion et transaction · Paris · page d'accueil",
+        text: "Une proposition de page d'accueil pour une agence de gestion et de transaction immobilières. J'ai créé un univers calme et haut de gamme, à l'image du métier : grandes photos d'intérieurs, typographie élégante, un seul bouton pour prendre contact. Le projet ne s'est pas fait ; le nom et les coordonnées affichés sont fictifs.",
+        alt: "Maquette de page d'accueil d'une agence immobilière : un salon lumineux et le titre « Prendre soin de votre bien, révéler son potentiel. »",
+        note: "Maquette non réalisée : marque et coordonnées fictives.",
       },
       {
         id: "adn-studio",

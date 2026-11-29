@@ -107,7 +107,7 @@ const en: ProContent = {
   },
   work: {
     title: "My work.",
-    intro: ["Two clients near Annecy, three projects.", "Scroll to explore them."],
+    intro: ["Two clients near Annecy, three projects, and one mockup.", "Scroll to explore them."],
     trackLabel: "Projects",
     prev: "Previous project",
     next: "Next project",
@@ -131,6 +131,16 @@ const en: ProContent = {
         alt: "The lesignobles.com homepage, on a computer and on a phone.",
         domain: "lesignobles.com",
         link: { href: "https://www.lesignobles.com/", label: "lesignobles.com" },
+      },
+      {
+        id: "maquette-immobilier",
+        visual: "maquette",
+        label: "Mockup",
+        name: "Property agency",
+        meta: "Management and sales · Paris · homepage",
+        text: "A homepage proposal for a property management and sales agency. I created a calm, upmarket look that suits the trade: large interior photos, elegant typography, a single button to get in touch. The project didn't go ahead; the name and contact details shown are fictitious.",
+        alt: "Homepage mockup for a property agency: a bright living room and the headline “Prendre soin de votre bien, révéler son potentiel.”",
+        note: "Mockup, not built: fictitious brand and contact details.",
       },
       {
         id: "adn-studio",
