@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte de visite Korvo — impression</title>
+<!-- Format fini 85 × 55 mm, fond perdu 3 mm → page 91 × 61 mm.
+     Dessiné à 8 px/mm (728 × 488 avec le fond perdu), puis réduit par zoom
+     à la taille réelle : 96 px/in ÷ 25,4 ÷ 8 = 0,4724.
+     Page 1 = recto, page 2 = verso. Ouvrir ?face=recto ou ?face=verso pour
+     n'afficher qu'une face (export PNG). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Caveat&display=block">
+<style>
+@font-face {
+  font-family: "Fraunces K";
+  src: url("../../../src/app/pro/fonts/fraunces-400-wonk.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@page { size: 91mm 61mm; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.face {
+  zoom: 0.47244094;
+  position: relative; width: 728px; height: 488px; overflow: hidden;
+  box-sizing: border-box; font-family: "Source Sans 3", sans-serif;
+  break-after: page;
+}
+.face:last-child { break-after: auto; }
+.serif { font-family: "Fraunces K", Georgia, serif; font-weight: 400; }
+
+/* — Recto — */
+.recto { background: #f7f5ee; color: #000; }
+.recto::before { content: ""; position: absolute; inset: 0; background: url("../../../public/pro/textures/papier.webp"); background-size: 420px; opacity: .5; mix-blend-mode: multiply; pointer-events: none; }
+.lac { position: absolute; left: 0; bottom: 0; width: 728px; height: 312px; display: block; mix-blend-mode: multiply; opacity: .95;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%); mask-image: linear-gradient(to bottom, transparent, #000 30%); }
+.haut { position: absolute; left: 64px; right: 64px; top: 60px; display: flex; justify-content: space-between; align-items: baseline; }
+.logo { font-size: 26px; line-height: 1; letter-spacing: .14em; }
+.zone { font-size: 20px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4a3b26; }
+.centre { position: absolute; left: 64px; right: 64px; top: 126px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.kicker { font-size: 20px; line-height: 1.3; color: #33322e; }
+.titre { font-size: 46px; line-height: 1.02; letter-spacing: -.01em; }
+.titre span { color: #8c6a2a; }
+.arche { position: absolute; left: 279px; top: 274px; width: 170px; height: 214px; border-radius: 85px 85px 0 0; overflow: hidden; box-shadow: 0 10px 24px rgb(51 41 20 / .18); }
+.arche img { width: 170px; height: 214px; object-fit: cover; object-position: center top; display: block; }
+
+/* — Verso — */
+.verso { background: #666d57; color: #f7f5ee; padding: 96px 64px 64px; display: flex; align-items: center; gap: 36px; }
+.scan { position: absolute; left: 68px; top: 58px; font-family: Caveat, cursive; font-size: 36px; line-height: 1; color: #f0e8d6; transform: rotate(-4deg); transform-origin: left center; }
+.fleche { position: absolute; left: 220px; top: 64px; }
+.qr { flex: none; background: #f7f5ee; border-radius: 14px; padding: 16px; display: flex; }
+.qr img { width: 184px; height: 184px; display: block; }
+.infos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.appel { font-size: 38px; line-height: 1.08; }
+.gratuit { font-size: 21px; line-height: 1.35; color: #eeede5; margin-top: 8px; }
+.offres { font-size: 20px; font-weight: 600; line-height: 1.3; margin-top: 20px; }
+.filet { height: 1px; background: #c7c9bc; margin: 18px 0 14px; }
+.contacts { display: flex; flex-direction: column; gap: 3px; font-size: 21px; line-height: 1.3; }
+.contacts b { font-weight: 600; }
+.contacts span { color: #eeede5; }
+</style>
+</head>
+<body>
+<section class="face recto" id="recto">
+  <img class="lac" src="../../../public/pro/gravures/lac-encre.webp" alt="">
+  <div class="haut">
+    <div class="logo serif">KORVO</div>
+    <div class="zone">D'Annecy à Genève</div>
+  </div>
+  <div class="centre">
+    <div class="kicker">Killian Boularand · Développeur &amp; designer indépendant</div>
+    <div class="titre serif">Votre entreprise,<br>à l'heure de l'IA<span>.</span></div>
+  </div>
+  <div class="arche"><img src="../../../public/pro/photos/killian-hero.webp" alt="Killian"></div>
+</section>
+
+<section class="face verso" id="verso">
+  <div class="scan">scannez-moi</div>
+  <svg class="fleche" aria-hidden="true" width="70" height="66" viewBox="0 0 70 66" fill="none" stroke="#f0e8d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 C 30 2, 54 16, 56 56"/><path d="M47 47 L 56 58 L 64 46"/></svg>
+  <div class="qr"><img src="../qr-code.svg" alt="QR code vers pro.korvo-studio.fr"></div>
+  <div class="infos">
+    <div class="appel serif">Réservez un appel de 20&#160;min</div>
+    <div class="gratuit">Gratuit, le midi ou le soir.</div>
+    <div class="offres">Sites internet · Automatisations<br>Assistants IA</div>
+    <div class="filet"></div>
+    <div class="contacts">
+      <b>pro.korvo-studio.fr</b>
+      <div><span>WhatsApp</span>&#160; +33 6 03 85 03 49</div>
+      <div>killian.boularand@icloud.com</div>
+    </div>
+  </div>
+</section>
+<script>
+  const face = new URLSearchParams(location.search).get("face");
+  if (face) document.querySelectorAll(".face").forEach(f => { if (f.id !== face) f.remove(); });
+</script>
+</body>
+</html>
