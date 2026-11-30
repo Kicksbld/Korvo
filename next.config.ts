@@ -10,11 +10,8 @@ const nextConfig: NextConfig = {
     // où le texte fin se dégrade vite à la compression.
     qualities: [75, 90],
   },
-  // La racine "/" sert le français en interne via app/[lang]/, sans
-  // rediriger : l'URL reste "/" pour le visiteur et les liens existants.
-  async rewrites() {
-    return [{ source: "/", destination: "/fr" }];
-  },
+  // La racine "/" sert le français (app/[lang]/) sans changer l'URL :
+  // réécriture faite dans src/proxy.ts (voir le commentaire là-bas).
 };
 
 export default nextConfig;

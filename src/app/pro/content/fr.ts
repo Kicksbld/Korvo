@@ -159,7 +159,7 @@ const fr: ProContent = {
   demo: {
     title: "Et maintenant, essayez.",
     intro: "Voici l'assistant que je peux installer sur votre site. Posez-lui une vraie question sur mes offres.",
-    figureLabel: "Aperçu de l'assistant : un exemple de conversation.",
+    figureLabel: "Assistant IA de démonstration",
     featuresTitle: "Ce qu'il fait",
     features: [
       "Répond sur les offres, délais et zones",
@@ -176,15 +176,51 @@ const fr: ProContent = {
     assistant: {
       name: "Assistant Korvo",
       badge: "Démo · assistant IA, répond à la place de Killian",
-      close: "Fermer",
-      question: "Bonjour, c'est combien un site pour mon entreprise de paysagisme ?",
-      answer: "Bonjour ! Pour un site vitrine, c'est l'offre Essentiel. Le prix exact est fixé au devis, après un appel de 20 minutes.",
-      offer: { name: "Site Essentiel", delay: "En ligne en 2 semaines et plus", price: "dès 1\u00a0400\u00a0€", priceAlt: "2\u00a0000\u00a0CHF à Genève" },
-      followUp: "Je vous propose un créneau pour en parler avec Killian ?",
-      actions: ["Réserver 20 min", "Laisser mon numéro"],
+      reset: "Effacer la conversation",
+      greeting:
+        "Bonjour ! Je suis l'assistant de Killian. Posez-moi vos questions sur ses offres, ses prix, ses délais ou sa façon de travailler.",
+      examples: ["Combien coûte un site ?", "Vous intervenez à Genève ?", "En combien de temps c'est en ligne ?"],
+      examplesLabel: "Exemples de questions",
+      inputLabel: "Votre message à l'assistant",
       placeholder: "Écrire un message…",
-      examples: ["Combien coûte un site\u00a0?", "Vous intervenez à Genève\u00a0?", "En combien de temps c'est en ligne\u00a0?"],
       send: "Envoyer",
+      typing: "L'assistant écrit…",
+      privacy: "Assistant IA : vos messages servent seulement à vous répondre et ne sont pas conservés.",
+      actions: { book: "Réserver 20 min", leaveContact: "Laisser mon numéro", whatsapp: "WhatsApp" },
+      leaveContactMessage: "J'aimerais laisser mes coordonnées pour que Killian me recontacte.",
+      errors: {
+        limit:
+          "Vous avez atteint la limite de messages pour aujourd'hui. Pour continuer, réservez un appel ou écrivez à Killian sur WhatsApp.",
+        unavailable:
+          "L'assistant n'est pas disponible pour le moment. Réservez un appel ou écrivez à Killian sur WhatsApp : il vous répond rapidement.",
+        refusal: "Je ne peux pas répondre à cette demande. Je peux en revanche vous renseigner sur les offres de Killian.",
+        tooLong: "Votre message est un peu long : {max} caractères au maximum.",
+      },
+      cards: {
+        essentiel: { name: "Site Essentiel", detail: "En ligne en 2 semaines et plus" },
+        autonome: { name: "Site Autonome", detail: "En ligne en 3 à 4 semaines" },
+        automatisation: { name: "Automatisation", detail: "Demandes, devis, relances, rendez-vous" },
+        assistant: { name: "Assistant 24/7", detail: "Répond jour et nuit, vous envoie un résumé" },
+        serenite: { name: "Sérénité", detail: "Suivi mensuel, sans engagement" },
+      },
+      cityFor: { eur: "à Annecy", chf: "à Genève" },
+      summary: {
+        title: "Votre demande pour Killian",
+        intro: "Vérifiez ou complétez, puis envoyez : rien ne part sans votre accord.",
+        fields: { name: "Nom", company: "Entreprise (facultatif)", phone: "Téléphone", email: "E-mail", need: "Votre besoin" },
+        contactHint: "Un téléphone ou un e-mail suffit.",
+        consent: "J'accepte que ces informations et notre échange soient envoyés à Killian, uniquement pour qu'il me recontacte.",
+        send: "Envoyer à Killian",
+        sending: "Envoi…",
+        sent: "C'est envoyé. Killian vous recontacte rapidement.",
+        errors: {
+          missing: "Indiquez votre nom, votre besoin et un téléphone ou un e-mail.",
+          consent: "Cochez la case pour accepter l'envoi.",
+          email: "Cette adresse e-mail ne semble pas complète.",
+          failed: "L'envoi n'a pas fonctionné. Réessayez, ou écrivez à Killian sur WhatsApp.",
+          limit: "Trop d'envois depuis cette connexion aujourd'hui. Écrivez à Killian sur WhatsApp.",
+        },
+      },
     },
   },
   keys: {
@@ -208,7 +244,7 @@ const fr: ProContent = {
   process: {
     title: "Du premier appel à la mise en ligne.",
     steps: [
-      { title: "Appel découverte", text: "20 minutes, réservées en ligne. Vous me parlez de votre activité et de ce qui vous fait perdre du temps." },
+      { title: "Appel découverte", text: "20 minutes, gratuites et réservées en ligne. Vous me parlez de votre activité et de ce qui vous fait perdre du temps." },
       { title: "Analyse de votre besoin", text: "Je reviens vers vous avec des questions précises, et un second appel si des précisions sont nécessaires." },
       { title: "Devis + première maquette", text: "Un prix fixe, et un prototype offert pour voir votre site avant de signer." },
       { title: "Mise en place", text: "Je vous présente l'hébergement et les frais annexes. Les comptes sont créés à votre nom." },
@@ -216,7 +252,7 @@ const fr: ProContent = {
       { title: "Mise en ligne + guide", text: "Votre site est en ligne, avec un guide de prise en main pour être autonome." },
     ],
     highlightTag: { short: "Maquette offerte", long: "Maquette et prototype offerts" },
-    ctaNote: "L'étape 1 prend 20 minutes.",
+    ctaNote: "L'étape 1 prend 20 minutes, et elle est gratuite.",
     cta: "Réserver l'appel découverte",
   },
   about: {
@@ -267,8 +303,8 @@ const fr: ProContent = {
   },
   contact: {
     title: "Parlons de votre entreprise.",
-    text: "Choisissez un créneau de 20 minutes, le midi ou le soir. On fait le point sur votre besoin, sans jargon.",
-    textShort: "Un créneau de 20 minutes, le midi ou le soir.",
+    text: "Choisissez un créneau gratuit de 20 minutes, le midi ou le soir. On fait le point sur votre besoin, sans jargon.",
+    textShort: "Un créneau gratuit de 20 minutes, le midi ou le soir.",
     otherLabel: "Ou, si vous préférez :",
     whatsapp: "Écrire sur WhatsApp",
     email: "Écrire un e-mail",
@@ -279,7 +315,7 @@ const fr: ProContent = {
     external: "(nouvel onglet)",
     calendar: {
       title: "Appel découverte",
-      meta: "20 min · avec Killian",
+      meta: "20 min · gratuit · avec Killian",
       loading: "Chargement des créneaux…",
       noSlots: "Aucun créneau libre ce mois-ci",
       prevMonth: "Mois précédent",

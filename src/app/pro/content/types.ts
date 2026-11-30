@@ -70,27 +70,13 @@ export interface ProContent {
     title: string;
     /** Masquée en mobile (absente de la maquette 390). */
     intro: string;
-    /** Nom accessible de la démo figée (phase 2). */
+    /** Nom accessible du volet de l'assistant. */
     figureLabel: string;
     featuresTitle: string;
     features: string[];
     /** Page Korvo floutée derrière le volet, dans le téléphone (desktop). */
     phone: { time: string; brand: string; title: string; text: string };
-    assistant: {
-      name: string;
-      /** Étiquette « Démo » toujours visible. */
-      badge: string;
-      close: string;
-      question: string;
-      answer: string;
-      offer: { name: string; delay: string; price: string; priceAlt: string };
-      followUp: string;
-      actions: [string, string];
-      placeholder: string;
-      /** Questions d'exemple qui s'écrivent seules dans le champ (invitation à essayer). */
-      examples: string[];
-      send: string;
-    };
+    assistant: AssistantContent;
   };
   keys: {
     title: string;
@@ -178,6 +164,50 @@ export interface ProContent {
     label: string;
     book: string;
     whatsapp: string;
+  };
+}
+
+/** Volet de l'assistant IA (phase 5). */
+export interface AssistantContent {
+  name: string;
+  /** Étiquette « Démo » toujours visible. */
+  badge: string;
+  /** Bouton qui efface la conversation. */
+  reset: string;
+  /** Premier message, affiché avant toute question. */
+  greeting: string;
+  /** Questions d'exemple : boutons sous le message d'accueil, et texte qui
+   *  s'écrit seul dans le champ vide. */
+  examples: string[];
+  examplesLabel: string;
+  inputLabel: string;
+  placeholder: string;
+  send: string;
+  /** Annonce aux lecteurs d'écran pendant que l'assistant écrit. */
+  typing: string;
+  /** Mention courte sous le champ : ce qui est conservé, et pourquoi. */
+  privacy: string;
+  /** Sous la dernière réponse : réserver l'appel, laisser ses coordonnées. */
+  actions: { book: string; leaveContact: string; whatsapp: string };
+  /** Message envoyé quand le visiteur choisit « Laisser mon numéro ». */
+  leaveContactMessage: string;
+  /** Messages de repli. `tooLong` contient {max}. */
+  errors: { limit: string; unavailable: string; refusal: string; tooLong: string };
+  /** Cartes d'offre affichées par l'assistant (prix tirés de la grille). */
+  cards: Record<"essentiel" | "autonome" | "automatisation" | "assistant" | "serenite", { name: string; detail: string }>;
+  /** Après le prix dans l'autre devise : « à Annecy », « à Genève ». */
+  cityFor: Record<Currency, string>;
+  /** Fiche récapitulative à valider avant l'envoi à Killian. */
+  summary: {
+    title: string;
+    intro: string;
+    fields: { name: string; company: string; phone: string; email: string; need: string };
+    contactHint: string;
+    consent: string;
+    send: string;
+    sending: string;
+    sent: string;
+    errors: { missing: string; consent: string; email: string; failed: string; limit: string };
   };
 }
 

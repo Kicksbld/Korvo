@@ -28,6 +28,7 @@ export function LangSwitch({ current, hrefs, label, names, tone = "ink", classNa
           <a
             key={lang}
             href={hrefs[lang]}
+            data-pro-link
             hrefLang={lang}
             lang={lang}
             aria-current={active ? "true" : undefined}

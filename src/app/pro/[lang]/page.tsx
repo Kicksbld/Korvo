@@ -35,7 +35,13 @@ export default async function ProPage(props: PageProps<"/pro/[lang]">) {
         <Hero t={t.hero} />
         <Offres t={t.offers} />
         <Realisations t={t.work} />
-        <DemoAssistant t={t.demo} />
+        <DemoAssistant
+          t={t.demo}
+          offers={t.offers}
+          lang={lang}
+          bookingHref={BOOKING_HREF}
+          whatsappHref={whatsappHref(t.contact.prefill.whatsapp)}
+        />
         <ToutResteAVous t={t.keys} />
         <Processus t={t.process} ctaHref={BOOKING_HREF} />
         <QuiJeSuis t={t.about} ctaHref={BOOKING_HREF} />

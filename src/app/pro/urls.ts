@@ -18,6 +18,16 @@ export function proPath(lang: Locale, path = ""): string {
   return clean ? `/en/${clean}` : "/en";
 }
 
+/** Même chemin quand la page est servie sous /pro (aperçus Vercel, test
+    sur téléphone via l'IP du Mac) : "/" → "/pro/fr", "/en/x" → "/pro/en/x".
+    Appliqué dans le navigateur par PreviewLinks aux liens data-pro-link. */
+export function previewPath(publicPath: string): string {
+  const [, first = "", ...rest] = publicPath.split("/");
+  const lang = first === "en" ? "en" : "fr";
+  const tail = (first === "en" ? rest : [first, ...rest]).filter(Boolean).join("/");
+  return `/pro/${lang}${tail ? `/${tail}` : ""}`;
+}
+
 /* Liens de contact (phase 4). */
 
 /** Tous les boutons « Réserver… » mènent à la section Contact, où le

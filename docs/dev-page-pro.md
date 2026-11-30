@@ -50,7 +50,7 @@ Lire la maquette **via le MCP Figma** (`get_design_context`, `get_screenshot` su
 | Contenu | Tous les textes dans deux dictionnaires typés, `src/app/pro/content/fr.ts` et `en.ts`, de même structure (TypeScript bloque toute clé manquante). On peut les relire et les corriger sans toucher aux composants. |
 | Mouvement | **Décidé en phase 3 : pas de bibliothèque.** Un moteur de ressort maison (`src/components/pro/motion/spring.ts`, ~1 ko) au lieu de Motion (~18 ko gzip pour `animate` avec ressorts JS) : solution analytique réglée en amortissement + réponse comme Apple, interruptible avec reprise de vitesse. Carrousels : défilement natif au doigt + glisser à la souris avec élan projeté (`useCarousel`). Tout ce qui ne se saisit pas (appui, apparitions, fondus, FAQ) est en CSS (`src/app/pro/pro-motion.css`), avec une courbe `linear()` tirée du même ressort. **Retours de Killian (28/11) :** peu d'animations mais ciblées — titres mot à mot sous un masque, cartes du hero « posées sur la table », étiquettes des clés qui se balancent, frise du processus tracée au défilement, pied de page en rideau. Plus d'apparition générique des blocs. Pas d'animation de chiffres qui défilent sur les prix (essayée puis retirée : trop de bugs visuels) ; les prix changent en fondu à la bascule € / CHF. Onglet par défaut des Offres : « J'ai besoin d'un site », en €. |
 | Prise de rendez-vous | Cal.com intégré dans la page (phase 4). |
-| Assistant IA | **Claude (Anthropic)**, petit modèle rapide, appelé depuis un Route Handler serveur, avec un plafond de dépense (phase 5). |
+| Assistant IA | **Claude (Anthropic)**, petit modèle rapide, appelé depuis un Route Handler serveur, avec un plafond de dépense (phase 5). **Décidé (30/11) :** Claude Haiku 5.5, effort `medium` (`low` testé : plus rapide mais enfreint des consignes). Résumé envoyé **par e-mail via Resend** (`assistant@notif.korvo-studio.fr`, région Irlande) vers l'iCloud de Killian, **après validation d'une fiche** par le visiteur (case de consentement + bouton). Limites dans **Upstash Redis** (Dublin, offre gratuite). Fonctions Vercel en région `dub1` (`vercel.json`). Code : `src/app/pro/_assistant/`, `src/app/pro/api/assistant/`, `src/components/pro/sections/AssistantChat.tsx`. Jeu de test : `node scripts/test-assistant.mjs`. |
 
 ---
 
@@ -357,8 +357,8 @@ Branche pro/06-lancement. Ne touche pas au comportement du portfolio.
 | Capture mobile d'ADN Studio (site en maintenance au 27/11/2026) | 2 | à fournir quand le site revient |
 | Compte Cal.com + événement « Appel découverte — 20 min » | 4 | à créer |
 | Numéro WhatsApp et adresse e-mail pro | 4 | à fournir |
-| Compte API Anthropic + plafond de dépense | 5 | à créer |
-| Moyen d'envoi du résumé de l'assistant | 5 | à trancher |
+| Compte API Anthropic + plafond de dépense | 5 | clé fournie ; plafond à confirmer ; `ANTHROPIC_API_KEY` et `RESEND_API_KEY` à ajouter dans Vercel |
+| Moyen d'envoi du résumé de l'assistant | 5 | tranché : e-mail via Resend, domaine `notif.korvo-studio.fr` vérifié |
 | SIRET, informations des mentions légales | 6 | SIRET saisi dans Figma, reste à compléter |
 | Accès DNS de `korvo-studio.fr` | 6 | — |
 | Licence web de The Seasons (optionnel, sinon Fraunces reste) | n'importe quand | non prévu |

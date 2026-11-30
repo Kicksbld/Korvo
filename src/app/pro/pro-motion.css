@@ -296,3 +296,18 @@ html[data-reveal] [data-reveal="keys"]:not([data-revealed]) .swing {
     transition: none;
   }
 }
+
+/* ── Assistant : trois points pendant que la réponse s'écrit (AssistantChat).
+   Désactivés avec « réduire les animations » (motion-safe:). ── */
+@keyframes pro-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}

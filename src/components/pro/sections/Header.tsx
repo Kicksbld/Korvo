@@ -19,7 +19,7 @@ export function Header({ lang, t }: { lang: Locale; t: ProContent["header"] }) {
   return (
     <HeaderShell>
       <Container className="flex h-16 items-center justify-between md:h-20">
-        <a href={proPath(lang)} aria-label={t.homeLabel} className="flex h-11 items-center">
+        <a href={proPath(lang)} data-pro-link aria-label={t.homeLabel} className="flex h-11 items-center">
           <Logo />
         </a>
         <div className="flex items-center gap-1 md:gap-6">

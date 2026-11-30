@@ -15,11 +15,8 @@ import type { NextRequest } from "next/server";
    Sur le domaine principal (et en local sur localhost), /pro/* redirige en
    308 vers le sous-domaine, pour qu'aucun contenu n'existe en double.
 
-   Ordre d'exécution (proxy.md) : le proxy passe avant les rewrites de
-   next.config.ts. La réécriture "/" → "/fr" du portfolio est un rewrite
-   afterFiles : sur le sous-domaine, "/" est déjà devenu "/pro/fr" et elle ne
-   s'applique pas. Sur le domaine principal, le proxy laisse passer "/" et le
-   portfolio est inchangé.
+   Portfolio : sur tout autre hôte, "/" est réécrit vers "/fr" ici même
+   (et non plus dans next.config.ts, voir plus bas).
 
    Hors production et hors localhost (aperçus Vercel en *.vercel.app), il n'y a
    pas de sous-domaine : /pro/fr et /pro/en restent servis tels quels, et /pro
@@ -81,7 +78,18 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  /* ── Sur tout autre hôte : seul /pro/* est concerné ───────── */
+  /* ── Sur tout autre hôte : le portfolio ─────────────────────── */
+
+  // "/" sert le français sans changer l'URL. Fait ici et non dans les
+  // rewrites de next.config.ts : sur Vercel, ce rewrite-là renvoyait le HTML
+  // à la navigation côté client (requête RSC), et le lien FR depuis /en
+  // aboutissait à une page introuvable jusqu'au rafraîchissement.
+  if (pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/fr";
+    return NextResponse.rewrite(url);
+  }
+
   if (pathname !== "/pro" && !pathname.startsWith("/pro/")) {
     return NextResponse.next();
   }

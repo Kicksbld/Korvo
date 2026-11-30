@@ -4,6 +4,7 @@ import { Caveat, Fraunces, Source_Sans_3 } from "next/font/google";
 import "../pro.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getProContent } from "../content";
+import { PreviewLinks } from "@/components/pro/PreviewLinks";
 import { PRO_URL, proPath } from "../urls";
 
 /* Mise en page racine de la page pro (pro.korvo-studio.fr).
@@ -68,7 +69,7 @@ export default async function ProRootLayout(props: LayoutProps<"/pro/[lang]">) {
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={`${fraunces.variable} ${sourceSans.variable} ${caveat.variable}`}>
+    <html lang={lang} data-scroll-behavior="smooth" className={`${fraunces.variable} ${sourceSans.variable} ${caveat.variable}`}>
       <body className="min-h-dvh bg-paper text-ink">
         {/* Sans JavaScript : les cartes du hero (masquées en attendant leur
             animation, voir pro-motion.css) restent visibles. */}
@@ -76,6 +77,7 @@ export default async function ProRootLayout(props: LayoutProps<"/pro/[lang]">) {
           <style>{".drop-card{opacity:1!important;animation:none!important}"}</style>
         </noscript>
         {props.children}
+        <PreviewLinks />
       </body>
     </html>
   );

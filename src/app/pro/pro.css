@@ -33,6 +33,17 @@
     }
   }
 
+  /* Défilement doux vers les ancres (« Réserver… » → #contact, « Voir les
+     offres » → #offres). Pas avec « réduire les animations ». Les
+     changements de page (FR ↔ EN) restent instantanés : data-scroll-behavior
+     sur <html> (layout.tsx) laisse Next.js couper le doux le temps de la
+     navigation. Les sauts du rideau (Curtain) sont en behavior: "instant". */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   ::selection {
     background-color: var(--pro-ochre-soft);
     color: var(--pro-ink);
