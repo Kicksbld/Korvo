@@ -28,6 +28,8 @@ export interface Dictionary {
     };
     available: string;
     cvLink: string;
+    /** Lien vers la page pro (pro.korvo-studio.fr). */
+    proLink: string;
   };
   hero: {
     greeting: string;

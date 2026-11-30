@@ -2,11 +2,11 @@ import type { Dictionary } from "@/i18n/types";
 
 const fr: Dictionary = {
   meta: {
-    title: "Killian Boularand · Maker et passionné de tech",
+    title: "Killian Boularand · Développeur, designer et maker",
     description:
-      "Maker polyvalent : développement web, design d'interfaces, impression 3D et hardware. Basé en Haute-Savoie, en recherche d'alternance.",
-    tagline: "Maker, passionné de tech et d'innovation",
-    jobTitle: "Maker",
+      "Parcours et projets de Killian Boularand, développeur et designer indépendant entre Annecy et Genève : web, interfaces, impression 3D et hardware.",
+    tagline: "Parcours et projets · Annecy, Genève",
+    jobTitle: "Développeur et designer indépendant",
   },
   header: {
     brand: "Korvo",
@@ -22,12 +22,13 @@ const fr: Dictionary = {
       photographie: "Photographie",
       contact: "Contact",
     },
-    available: "Disponible pour une alternance",
+    available: "Disponible pour de nouveaux projets",
     cvLink: "Mon CV en ligne ↗",
+    proLink: "Mes offres pro ↗",
   },
   hero: {
     greeting: "Hey moi c'est Killian 👋",
-    available: "Disponible pour une alternance !",
+    available: "Disponible pour de nouveaux projets !",
     title: [
       { text: "Maker, " },
       { text: "passionné de tech et d'innovation", accent: true },
@@ -146,12 +147,12 @@ const fr: Dictionary = {
     tournantEyebrow: "Le déclic",
     heading: "Apprendre en entreprenant",
     paragraph:
-      "Le dev m'a ouvert l'entrepreneuriat et le concret de l'entreprise : des clients, des délais, des produits en ligne. Je veux continuer à apprendre sur le terrain, au sein d'une équipe.",
+      "Le dev m'a ouvert l'entrepreneuriat et le concret de l'entreprise : des clients, des délais, des produits en ligne.",
     link: "Mon parcours complet & mon CV sur Obrado →",
     timeline: [
       {
         period: "Nov. 2025 → juin 2026",
-        title: "ControlResell · Alternance frontend",
+        title: "ControlResell · Développeur frontend",
         description:
           "Responsable de l'évolution du frontend React Web & React Native : cohérence produit, expérience utilisateur, architecture du code.",
         images: ["ControlResell, interface web", "ControlResell, application mobile"],
@@ -246,9 +247,9 @@ const fr: Dictionary = {
   },
   contact: {
     sectionLabel: "Contact",
-    headingLine1: "Mon profil vous intéresse ?",
+    headingLine1: "Un projet en tête ?",
     headingLine2: "Écrivons la suite.",
-    paragraph: "En recherche d'alternance, disponible dès le 19 octobre 2026, une semaine sur deux.",
+    paragraph: "Je travaille en indépendant entre Annecy et Genève. Pour un site, une automatisation ou un assistant IA, mes offres sont sur pro.korvo-studio.fr.",
     ctaContact: "Me contacter →",
     ctaCv: "Mon CV complet →",
   },

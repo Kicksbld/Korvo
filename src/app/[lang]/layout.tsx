@@ -6,7 +6,7 @@ import "../korvo-tokens.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { SOCIAL_PROFILE_URLS } from "@/components/korvo/socials";
-import { PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import { PERSON_NAME, PRO_SITE_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
@@ -75,6 +75,13 @@ export default async function RootLayout(props: LayoutProps<"/[lang]">) {
     jobTitle: dict.meta.jobTitle,
     description: dict.meta.description,
     sameAs: Object.values(SOCIAL_PROFILE_URLS),
+    /* Relie le portfolio à l'activité (page pro), qui porte les offres. */
+    worksFor: {
+      "@type": "ProfessionalService",
+      "@id": `${PRO_SITE_URL}/#korvo`,
+      name: SITE_NAME,
+      url: PRO_SITE_URL,
+    },
   };
 
   return (

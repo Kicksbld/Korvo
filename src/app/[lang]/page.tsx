@@ -668,7 +668,7 @@ export default async function Home(props: PageProps<"/[lang]">) {
               >
                 killian.boularand@icloud.com
               </a>
-              <span className="k-caption" style={{ color: "rgba(247,245,238,0.56)" }}>
+              <span className="k-caption" style={{ color: "rgba(247,245,238,0.64)" }}>
                 {dict.footer.copyright}
               </span>
             </div>

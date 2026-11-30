@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getSocials } from "@/components/korvo/socials";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
+import { PRO_SITE_URL } from "@/lib/site";
 
 /* Switch de langue — deux libellés nus, la langue active soulignée d'un
    filet sage 1px (vocabulaire des liens actifs). FR vit à la racine, EN
@@ -84,6 +85,7 @@ export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Diction
   }, [menuOpen]);
 
   const close = () => setMenuOpen(false);
+  const proHref = lang === "en" ? `${PRO_SITE_URL}/en` : PRO_SITE_URL;
 
   return (
     <header
@@ -110,22 +112,33 @@ export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Diction
           {dict.header.brand}
         </a>
 
-        <button
-          type="button"
-          className="k-menu-btn col-start-3 row-start-1 justify-self-end"
-          data-open={menuOpen}
-          aria-expanded={menuOpen}
-          aria-controls="site-index"
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <span className="k-label" style={{ letterSpacing: "0.1em" }}>
-            {menuOpen ? dict.header.menuClose : dict.header.menuOpen}
-          </span>
-          <span className="k-menu-icon" aria-hidden>
-            <span />
-            <span />
-          </span>
-        </button>
+        {/* Lien vers la page pro : à côté du menu dès que la place le permet,
+            et toujours dans le pied du sommaire. */}
+        <div className="col-start-3 row-start-1 flex items-center gap-6 justify-self-end">
+          <a
+            href={proHref}
+            className="k-text-link hidden sm:inline"
+            style={{ font: "600 14px/1.3 var(--font-body)", color: "var(--text-strong)" }}
+          >
+            {dict.header.proLink}
+          </a>
+          <button
+            type="button"
+            className="k-menu-btn"
+            data-open={menuOpen}
+            aria-expanded={menuOpen}
+            aria-controls="site-index"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span className="k-label" style={{ letterSpacing: "0.1em" }}>
+              {menuOpen ? dict.header.menuClose : dict.header.menuOpen}
+            </span>
+            <span className="k-menu-icon" aria-hidden>
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Sommaire — un index de revue : numéros en petit, titres en display,
@@ -192,6 +205,14 @@ export default function SiteHeader({ lang, dict }: { lang: Locale; dict: Diction
                 tabIndex={menuOpen ? 0 : -1}
               >
                 {dict.header.cvLink}
+              </a>
+              <a
+                href={proHref}
+                className="k-text-link"
+                style={{ font: "600 14px/1.3 var(--font-body)", color: "var(--text-muted)" }}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                {dict.header.proLink}
               </a>
             </div>
 
