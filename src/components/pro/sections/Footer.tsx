@@ -53,7 +53,7 @@ export function Footer({ lang, t }: { lang: Locale; t: ProContent["footer"] }) {
           <li>{t.siret}</li>
           <li>{t.vat}</li>
           <li>
-            <a href={proPath(lang, "mentions-legales")} className="underline decoration-from-font hover:text-paper">
+            <a href={proPath(lang, "mentions-legales")} data-pro-link className="underline decoration-from-font hover:text-paper">
               {t.legal}
             </a>
           </li>
