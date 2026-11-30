@@ -67,20 +67,29 @@ export function QuiJeSuis({ t, ctaHref }: { t: About; ctaHref: string }) {
               <li key={m.title} className={cx("flex flex-col gap-1.5 xl:absolute xl:w-[360px]", MILESTONE_POS[i])}>
                 <h3 className="display text-[22px] leading-7 tracking-[-0.01em] md:text-2xl md:leading-[30px]">
                   {m.href ? (
-                    /* Lien externe (Obrado) : surligné ocre clair, souligné, flèche ↗. */
+                    /* Lien externe (Obrado) : coup de surligneur ocre clair sur le
+                       bas du mot, flèche ↗. Au survol, le surlignage monte
+                       jusqu'en haut du mot et la flèche glisse vers son coin. */
                     <a
                       href={m.href}
                       target="_blank"
                       rel="noopener"
                       className={cx(
-                        "-mx-1 inline-flex items-center gap-1 rounded-[4px] bg-ochre-soft px-1.5",
-                        "underline decoration-ochre decoration-1 underline-offset-[5px] transition-colors",
-                        "hover:bg-[#e5d2ab] hover:decoration-2 contrast-more:decoration-ink",
+                        "group -mx-1 inline-flex items-center gap-1 rounded-[3px] px-1",
+                        "bg-[linear-gradient(var(--color-ochre-soft),var(--color-ochre-soft))] bg-bottom bg-no-repeat bg-[length:100%_42%]",
+                        "transition-[background-size] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                        "hover:bg-[length:100%_100%] focus-visible:bg-[length:100%_100%]",
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre",
+                        "contrast-more:underline contrast-more:underline-offset-4",
                       )}
                     >
                       {m.title}
                       <span className="sr-only"> {t.external}</span>
-                      <ArrowUpRightIcon size={18} className="text-ochre" aria-hidden="true" />
+                      <ArrowUpRightIcon
+                        size={18}
+                        className="text-ochre transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                        aria-hidden="true"
+                      />
                     </a>
                   ) : (
                     m.title
