@@ -5,7 +5,6 @@ import { Button } from "../Button";
 import { Container } from "../Container";
 import { cx } from "../cx";
 import { HeroCarousel } from "./HeroCarousel";
-import { HeroParallax } from "./HeroParallax";
 import { Words } from "../Words";
 
 /* Hero (Figma 207-570 desktop, 207-1207 mobile).
@@ -21,8 +20,7 @@ import { Words } from "../Words";
    Mouvement (une seule fois, au chargement) : le titre monte mot à mot,
    puis chaque carte-problème est « posée sur la table » quand elle arrive
    à l'écran : celles du haut au chargement, celles du bas au défilement
-   (pro-motion.css, .drop-card ; RevealObserver). En desktop, elles suivent
-   ensuite légèrement la souris (HeroParallax, ± 4 px). En mobile, les
+   (pro-motion.css, .drop-card ; RevealObserver). En mobile, les
    cartes du carrousel se posent ensemble quand il arrive à l'écran.
    Aucun flottement en boucle.
 
@@ -32,10 +30,10 @@ import { Words } from "../Words";
 
 /** Cartes desktop : boîte englobante Figma (après rotation) et rotation. */
 const DESKTOP_CARDS = [
-  { left: 127.28, top: 40, width: 332.609, height: 112.603, rotate: 1.5, depth: 4 },
-  { left: 100, top: 293.09, width: 332.148, height: 112.888, rotate: -1.2, depth: 2.5 },
-  { left: 990, top: 21.36, width: 332.609, height: 112.603, rotate: -1.5, depth: 3 },
-  { left: 1017.36, top: 290, width: 332.566, height: 132.883, rotate: 1.2, depth: 4 },
+  { left: 127.28, top: 40, width: 332.609, height: 112.603, rotate: 1.5 },
+  { left: 100, top: 293.09, width: 332.148, height: 112.888, rotate: -1.2 },
+  { left: 990, top: 21.36, width: 332.609, height: 112.603, rotate: -1.5 },
+  { left: 1017.36, top: 290, width: 332.566, height: 132.883, rotate: 1.2 },
 ] as const;
 
 
@@ -101,7 +99,7 @@ export function Hero({ t }: { t: ProContent["hero"] }) {
         />
 
         {/* Scène desktop, aux coordonnées Figma (1440 × 640). */}
-        <HeroParallax className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
+        <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
           {/* Pointillés cartes → photo (desktop seulement). */}
           <div aria-hidden="true" className="hidden xl:block">
             <Image
@@ -159,18 +157,15 @@ export function Hero({ t }: { t: ProContent["hero"] }) {
                     <ProblemCard
                       problem={problem}
                       className="w-[330px] shrink-0 px-5"
-                      // Rotation relevée dans Figma ; décalage vers la souris (± depth px).
-                      style={{
-                        transform: `rotate(${box.rotate}deg)`,
-                        translate: `calc(var(--mx, 0) * ${box.depth}px) calc(var(--my, 0) * ${box.depth}px)`,
-                      }}
+                      // Rotation relevée dans Figma.
+                      style={{ transform: `rotate(${box.rotate}deg)` }}
                     />
                   </li>
                 );
               })}
             </ul>
           </section>
-        </HeroParallax>
+        </div>
       </div>
 
       {/* — Carrousel « Vous vous reconnaissez ? » (< 1280 px) — */}

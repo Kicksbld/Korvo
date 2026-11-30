@@ -15,7 +15,7 @@ import { QuiJeSuis } from "@/components/pro/sections/QuiJeSuis";
 import { Realisations } from "@/components/pro/sections/Realisations";
 import { ToutResteAVous } from "@/components/pro/sections/ToutResteAVous";
 import { getProContent } from "../content";
-import { BOOKING_HREF } from "../urls";
+import { BOOKING_HREF, whatsappHref } from "../urls";
 
 /* Page pro, section par section, dans l'ordre de la maquette
    (docs/dev-page-pro.md §3). Chaque section pose sa déchirure en haut quand
@@ -40,12 +40,12 @@ export default async function ProPage(props: PageProps<"/pro/[lang]">) {
         <Processus t={t.process} ctaHref={BOOKING_HREF} />
         <QuiJeSuis t={t.about} ctaHref={BOOKING_HREF} />
         <Faq t={t.faq} ctaHref={BOOKING_HREF} />
-        <Contact t={t.contact} />
+        <Contact t={t.contact} lang={lang} />
       </main>
       <Curtain>
         <Footer lang={lang} t={t.footer} />
       </Curtain>
-      <BarreFixeMobile t={t.mobileBar} />
+      <BarreFixeMobile t={t.mobileBar} whatsappHref={whatsappHref(t.contact.prefill.whatsapp)} />
       <RevealObserver />
     </div>
   );

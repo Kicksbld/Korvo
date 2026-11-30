@@ -144,9 +144,9 @@ function ProjectCard({ project, external }: { project: Project; external: string
             {project.link.label}
             <span className="sr-only"> {external}</span>
           </Button>
-        ) : (
+        ) : project.note ? (
           <p className="body-sm max-w-[280px] text-sage-200 md:w-[220px]">{project.note}</p>
-        )}
+        ) : null}
       </div>
     </li>
   );

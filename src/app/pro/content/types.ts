@@ -143,11 +143,25 @@ export interface ProContent {
     otherLabel: string;
     whatsapp: string;
     email: string;
+    /** Message prérempli de WhatsApp et objet prérempli de l'e-mail. */
+    prefill: { whatsapp: string; emailSubject: string };
+    /** Mention pour les lecteurs d'écran : le lien s'ouvre dans un nouvel onglet. */
+    external: string;
     calendar: {
       title: string;
       meta: string;
-      /** Emplacement réservé : Cal.com est intégré en phase 4. */
-      placeholder: string;
+      /** Pendant le chargement des créneaux. */
+      loading: string;
+      /** Aucun créneau libre dans le mois affiché. */
+      noSlots: string;
+      prevMonth: string;
+      nextMonth: string;
+      /** Bouton avant le choix d'un créneau, puis « Confirmer 18:30 ». */
+      chooseSlot: string;
+      confirm: string;
+      /** Si Cal.com ne répond pas : lien vers la page de réservation. */
+      fallback: string;
+      fallbackLink: string;
     };
   };
   footer: {

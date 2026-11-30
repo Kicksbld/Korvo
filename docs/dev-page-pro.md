@@ -256,7 +256,7 @@ Charge le skill apple-design. Branche pro/03-mouvement.
 - Lien WhatsApp (`wa.me`) avec un message prérempli, lien `mailto:`.
 - Liens « Voir le site » : `lesignobles.com` et `adn-studio-by-nelly.fr`, avec `target="_blank" rel="noopener"`.
 - Lien « Mon parcours & mes projets » vers `https://korvo-studio.fr`.
-- Si le site d'ADN Studio est encore en maintenant au moment de la mise en ligne : décider avec Killian de masquer temporairement son bouton.
+- Si le site d'ADN Studio est encore en maintenant au moment de la mise en ligne : décider avec Killian de masquer temporairement son bouton. **Décidé (30/11/2026) : bouton masqué tant que le site est en maintenance** (le lien est retiré de `content/fr.ts` et `en.ts`).
 
 **Terminé quand :** une réservation de test passe de bout en bout, et chaque lien est vérifié en desktop et en mobile.
 
