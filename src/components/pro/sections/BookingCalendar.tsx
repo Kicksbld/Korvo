@@ -171,7 +171,7 @@ export function BookingCalendar({ t, lang }: { t: Labels; lang: string }) {
             </span>
           ))}
           {Array.from({ length: offset }, (_, i) => (
-            <span key={`x${i}`} />
+            <span key={`x${i}`} aria-hidden="true" className="size-10 md:size-7" />
           ))}
           {Array.from({ length: lastDay }, (_, i) => {
             const key = dayKey(month.y, month.m, i + 1);
@@ -201,6 +201,10 @@ export function BookingCalendar({ t, lang }: { t: Labels; lang: string }) {
               </button>
             );
           })}
+          {/* Toujours 6 semaines affichées : la carte garde la même hauteur d'un mois à l'autre. */}
+          {Array.from({ length: 42 - offset - lastDay }, (_, i) => (
+            <span key={`y${i}`} aria-hidden="true" className="size-10 md:size-7" />
+          ))}
         </div>
       </div>
 
@@ -209,7 +213,8 @@ export function BookingCalendar({ t, lang }: { t: Labels; lang: string }) {
         <p className="font-body text-[15px] leading-5 font-semibold text-ink md:min-h-8 md:leading-8" aria-live="polite">
           {status === "loading" ? t.loading : day ? cap(fmt.day.format(noon(day))) : t.noSlots}
         </p>
-        <div className="grid max-h-[200px] grid-cols-2 content-start gap-2 overflow-y-auto md:max-h-[176px]">
+        {/* Hauteur fixe (défilement au-delà) : rien ne bouge pendant le chargement ni d'un jour à l'autre. */}
+        <div className="grid h-[200px] grid-cols-2 content-start gap-2 overflow-y-auto md:h-[176px]">
           {daySlots.map((s) => {
             const selected = s === slot;
             return (
