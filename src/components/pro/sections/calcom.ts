@@ -1,3 +1,4 @@
+import { track } from "@/app/pro/analytics";
 import { CAL_LINK, CAL_ORIGIN } from "@/app/pro/urls";
 
 /* Cal.com côté navigateur.
@@ -94,6 +95,8 @@ function namespace() {
   cal("init", NAMESPACE, { origin: CAL_ORIGIN });
   const ns = cal.ns![NAMESPACE];
   ns("ui", { theme: "light", hideEventTypeDetails: false, cssVarsPerTheme: { light: THEME, dark: THEME } });
+  // Mesure d'audience : la réservation est allée au bout.
+  ns("on", { action: "bookingSuccessfulV2", callback: () => track("rendez_vous_confirme") });
   ready = ns;
   return ns;
 }
@@ -105,6 +108,7 @@ export function preloadBooking() {
 
 /** Ouvre le formulaire de réservation sur le créneau choisi (ISO). */
 export function openBooking(day: string, slot: string, timeZone: string) {
+  track("creneau_choisi");
   namespace()("modal", {
     calLink: CAL_LINK,
     config: {
