@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ProContent } from "@/app/pro/content/types";
-import { BOOKING_HREF, WHATSAPP_HREF } from "@/app/pro/urls";
+import { BOOKING_HREF } from "@/app/pro/urls";
 import { Button } from "../Button";
 import { cx } from "../cx";
 
@@ -62,7 +62,7 @@ function useInView(selector: string, test: (entry: IntersectionObserverEntry) =>
 const heroPassed = (e: IntersectionObserverEntry) => !e.isIntersecting && e.boundingClientRect.top < 0;
 const isVisible = (e: IntersectionObserverEntry) => e.isIntersecting;
 
-export function BarreFixeMobile({ t }: { t: ProContent["mobileBar"] }) {
+export function BarreFixeMobile({ t, whatsappHref }: { t: ProContent["mobileBar"]; whatsappHref: string }) {
   const pastHero = useInView("[data-pro-hero]", heroPassed);
   const inContact = useInView("#contact", isVisible);
   const keyboard = useKeyboardOpen();
@@ -85,7 +85,7 @@ export function BarreFixeMobile({ t }: { t: ProContent["mobileBar"] }) {
       <Button href={BOOKING_HREF} className="min-w-0 flex-1">
         {t.book}
       </Button>
-      <Button href={WHATSAPP_HREF} variant="outline" icon="none">
+      <Button href={whatsappHref} target="_blank" rel="noopener" variant="outline" icon="none">
         {t.whatsapp}
       </Button>
     </nav>

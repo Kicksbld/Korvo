@@ -18,8 +18,28 @@ export function proPath(lang: Locale, path = ""): string {
   return clean ? `/en/${clean}` : "/en";
 }
 
-/* Liens de contact — branchés en phase 4 (Cal.com, WhatsApp, e-mail).
-   En attendant, ils mènent à la section Contact. */
+/* Liens de contact (phase 4). */
+
+/** Tous les boutons « Réserver… » mènent à la section Contact, où le
+    calendrier est intégré (sur mobile comme sur desktop). */
 export const BOOKING_HREF = "#contact";
-export const WHATSAPP_HREF = "#contact";
-export const EMAIL_HREF = "#contact";
+
+/** Événement Cal.com « Appel découverte — 20 min », sous la forme
+    "pseudo/slug-de-l-evenement" (fin de l'URL publique cal.com/…).
+    Vide : le calendrier n'est pas chargé, seul le message d'attente s'affiche. */
+export const CAL_LINK = "korvo-studio/appel-decouverte";
+export const CAL_ORIGIN = "https://app.cal.com";
+export const CAL_PUBLIC_URL = CAL_LINK ? `https://cal.com/${CAL_LINK}` : "";
+
+const WHATSAPP_NUMBER = "33603850349";
+const EMAIL = "killian.boularand@icloud.com";
+
+/** Conversation WhatsApp avec un message prérempli (modifiable par le visiteur). */
+export function whatsappHref(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+/** E-mail avec un objet prérempli. */
+export function emailHref(subject: string): string {
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
