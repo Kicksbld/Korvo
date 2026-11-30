@@ -64,7 +64,7 @@ const fr: LegalContent = {
     {
       title: "Vos données personnelles",
       paragraphs: [
-        "Ce site n'utilise ni mesure d'audience, ni publicité, ni cookie de suivi.",
+        "Ce site n'utilise ni publicité, ni cookie de suivi. Il mesure son audience de façon anonyme avec PostHog (serveurs dans l'Union européenne) : pages vues, provenance de la visite et clics sur les boutons de contact. Rien n'est déposé sur votre appareil, votre adresse IP n'est pas conservée et aucune visite n'est rattachée à une personne.",
         "Assistant IA : vos messages sont transmis à Anthropic, qui fournit le modèle, seulement pour vous répondre. Le site ne garde pas la conversation. Pour limiter les abus, une empreinte de votre adresse IP (jamais l'adresse elle-même) sert de compteur temporaire chez Upstash, en Irlande, et s'efface d'elle-même en 48 heures au plus.",
         "Fiche envoyée à Killian : si vous cochez la case et l'envoyez, vos coordonnées, votre besoin et l'échange lui parviennent par e-mail, via Resend (serveurs en Irlande). Il les utilise uniquement pour vous recontacter.",
         "Prise de rendez-vous : le calendrier est fourni par Cal.com. Les informations saisies lors d'une réservation (nom, e-mail, message) servent à organiser l'appel.",
@@ -110,7 +110,7 @@ const en: LegalContent = {
     {
       title: "Your personal data",
       paragraphs: [
-        "This site uses no analytics, no advertising and no tracking cookies.",
+        "This site uses no advertising and no tracking cookies. It measures its audience anonymously with PostHog (servers in the European Union): pages viewed, where the visit came from, and clicks on the contact buttons. Nothing is stored on your device, your IP address is not kept, and no visit is linked to a person.",
         "AI assistant: your messages are sent to Anthropic, which provides the model, only to answer you. The site does not keep the conversation. To prevent abuse, a fingerprint of your IP address (never the address itself) is used as a temporary counter at Upstash, in Ireland, and deletes itself within 48 hours.",
         "Summary sent to Killian: if you tick the box and send it, your contact details, your request and the conversation reach him by email, through Resend (servers in Ireland). He uses them only to get back to you.",
         "Booking: the calendar is provided by Cal.com. The information you enter when booking (name, email, message) is used to arrange the call.",
