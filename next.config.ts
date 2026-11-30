@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     // 75 : qualité par défaut. 90 : captures d'écran des Réalisations (page pro),
     // où le texte fin se dégrade vite à la compression.
-    qualities: [75, 90],
+    // 60 : gravure du lac du hero (décorative, poids réduit pour le mobile).
+    qualities: [60, 75, 90],
   },
   // La racine "/" sert le français (app/[lang]/) sans changer l'URL :
   // réécriture faite dans src/proxy.ts (voir le commentaire là-bas).

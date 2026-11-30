@@ -11,6 +11,8 @@ export interface ProContent {
   header: {
     /** Nom accessible du logotype (lien vers le haut de page). */
     homeLabel: string;
+    /** Lien d'évitement, visible seulement au clavier. */
+    skipLink: string;
     /** Nom accessible du sélecteur de langue. */
     langLabel: string;
     /** Nom complet de chaque langue, lu par les lecteurs d'écran. */

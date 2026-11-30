@@ -11,6 +11,9 @@ import type { NextRequest } from "next/server";
      pro.korvo-studio.fr/fr…     → 308 vers la même URL sans /fr (le français
                                     vit à la racine, pas de doublon)
      pro.korvo-studio.fr/api/…   → réécrit vers /pro/api/… (assistant, phase 5)
+     pro.korvo-studio.fr/robots.txt, /sitemap.xml
+                                 → réécrits vers /pro/robots.txt et
+                                    /pro/sitemap.xml (propres au sous-domaine)
 
    Sur le domaine principal (et en local sur localhost), /pro/* redirige en
    308 vers le sous-domaine, pour qu'aucun contenu n'existe en double.
@@ -68,7 +71,9 @@ export function proxy(request: NextRequest) {
     }
 
     const url = request.nextUrl.clone();
-    if (pathname.startsWith("/api/")) {
+    if (pathname === "/robots.txt" || pathname === "/sitemap.xml") {
+      url.pathname = `/pro${pathname}`;
+    } else if (pathname.startsWith("/api/")) {
       url.pathname = `/pro${pathname}`;
     } else if (pathname === "/en" || pathname.startsWith("/en/")) {
       url.pathname = `/pro${pathname}`;
@@ -123,5 +128,11 @@ export const config = {
        (tout chemin qui se termine par une extension : images de public/,
        favicon, robots.txt, sitemap.xml…). */
     "/((?!_next/|.*\\.[a-zA-Z0-9]+$).*)",
+    /* Exceptions : robots et sitemap diffèrent selon le domaine, et leurs
+       versions /pro/… ne doivent pas être servies sur le domaine principal. */
+    "/robots.txt",
+    "/sitemap.xml",
+    "/pro/robots.txt",
+    "/pro/sitemap.xml",
   ],
 };

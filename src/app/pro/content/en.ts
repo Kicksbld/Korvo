@@ -5,12 +5,13 @@ import type { ProContent } from "./types";
 
 const en: ProContent = {
   meta: {
-    title: "Korvo — Your business, in the age of AI",
+    title: "Korvo · Your business, in the age of AI",
     description:
       "Websites, automations and AI assistants for tradespeople, freelancers and small businesses from Annecy to Geneva. Less paperwork, more clients.",
   },
   header: {
     homeLabel: "Korvo, back to top",
+    skipLink: "Skip to content",
     langLabel: "Language",
     langNames: { fr: "Français", en: "English" },
     portfolio: {
