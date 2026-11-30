@@ -156,7 +156,7 @@ const en: ProContent = {
   demo: {
     title: "Now, give it a try.",
     intro: "This is the assistant I can add to your website. Ask it a real question about my offers.",
-    figureLabel: "Preview of the assistant: an example conversation.",
+    figureLabel: "Demo AI assistant",
     featuresTitle: "What it does",
     features: [
       "Answers questions on offers, timelines and areas",
@@ -173,15 +173,49 @@ const en: ProContent = {
     assistant: {
       name: "Korvo assistant",
       badge: "Demo · AI assistant, answering on Killian's behalf",
-      close: "Close",
-      question: "Hello, how much is a website for my landscaping business?",
-      answer: "Hello! For a showcase website, that's the Essential offer. The exact price is set in the quote, after a 20-minute call.",
-      offer: { name: "Essential website", delay: "Live in 2 weeks or more", price: "from €1,400", priceAlt: "CHF\u00a02,000 in Geneva" },
-      followUp: "Shall I suggest a time slot to talk it over with Killian?",
-      actions: ["Book 20 min", "Leave my number"],
-      placeholder: "Write a message…",
+      reset: "Clear the conversation",
+      greeting: "Hello! I'm Killian's assistant. Ask me anything about his offers, prices, timelines or how he works.",
       examples: ["How much is a website?", "Do you work in Geneva?", "How long until it's online?"],
+      examplesLabel: "Example questions",
+      inputLabel: "Your message to the assistant",
+      placeholder: "Write a message…",
       send: "Send",
+      typing: "The assistant is typing…",
+      privacy: "AI assistant: your messages are only used to answer you and are not stored.",
+      actions: { book: "Book 20 min", leaveContact: "Leave my number", whatsapp: "WhatsApp" },
+      leaveContactMessage: "I'd like to leave my details so Killian can get back to me.",
+      errors: {
+        limit: "You've reached today's message limit. To carry on, book a call or message Killian on WhatsApp.",
+        unavailable:
+          "The assistant isn't available right now. Book a call or message Killian on WhatsApp: he'll get back to you quickly.",
+        refusal: "I can't help with that request. I'm happy to tell you about Killian's offers, though.",
+        tooLong: "Your message is a little long: {max} characters at most.",
+      },
+      cards: {
+        essentiel: { name: "Essential website", detail: "Live in 2 weeks or more" },
+        autonome: { name: "Independent website", detail: "Live in 3 to 4 weeks" },
+        automatisation: { name: "Automation", detail: "Enquiries, quotes, follow-ups, bookings" },
+        assistant: { name: "24/7 assistant", detail: "Answers day and night, sends you a summary" },
+        serenite: { name: "Peace of mind", detail: "Monthly care, no commitment" },
+      },
+      cityFor: { eur: "in Annecy", chf: "in Geneva" },
+      summary: {
+        title: "Your request for Killian",
+        intro: "Check or complete the details, then send: nothing leaves without your consent.",
+        fields: { name: "Name", company: "Business (optional)", phone: "Phone", email: "Email", need: "What you need" },
+        contactHint: "A phone number or an email is enough.",
+        consent: "I agree that these details and our conversation are sent to Killian, only so he can get back to me.",
+        send: "Send to Killian",
+        sending: "Sending…",
+        sent: "Sent. Killian will get back to you soon.",
+        errors: {
+          missing: "Please give your name, what you need, and a phone number or an email.",
+          consent: "Tick the box to agree to sending.",
+          email: "This email address doesn't look complete.",
+          failed: "Sending didn't work. Try again, or message Killian on WhatsApp.",
+          limit: "Too many requests from this connection today. Please message Killian on WhatsApp.",
+        },
+      },
     },
   },
   keys: {
@@ -205,7 +239,7 @@ const en: ProContent = {
   process: {
     title: "From the first call to going live.",
     steps: [
-      { title: "Discovery call", text: "20 minutes, booked online. You tell me about your business and what eats up your time." },
+      { title: "Discovery call", text: "20 minutes, free, booked online. You tell me about your business and what eats up your time." },
       { title: "Understanding your needs", text: "I come back to you with specific questions, and a second call if anything needs clarifying." },
       { title: "Quote + first mockup", text: "A fixed price, and a free prototype so you can see your website before you sign." },
       { title: "Setting up", text: "I walk you through hosting and extra costs. Accounts are created in your name." },
@@ -213,7 +247,7 @@ const en: ProContent = {
       { title: "Launch + guide", text: "Your website goes live, with a getting-started guide so you're independent." },
     ],
     highlightTag: { short: "Free mockup", long: "Free mockup and prototype" },
-    ctaNote: "Step 1 takes 20 minutes.",
+    ctaNote: "Step 1 takes 20 minutes, and it's free.",
     cta: "Book the discovery call",
   },
   about: {
@@ -263,8 +297,8 @@ const en: ProContent = {
   },
   contact: {
     title: "Let's talk about your business.",
-    text: "Pick a 20-minute slot, at lunchtime or in the evening. We'll go over what you need, no jargon.",
-    textShort: "A 20-minute slot, at lunchtime or in the evening.",
+    text: "Pick a free 20-minute slot, at lunchtime or in the evening. We'll go over what you need, no jargon.",
+    textShort: "A free 20-minute slot, at lunchtime or in the evening.",
     otherLabel: "Or, if you prefer:",
     whatsapp: "Message on WhatsApp",
     email: "Send an email",
@@ -275,7 +309,7 @@ const en: ProContent = {
     external: "(opens in a new tab)",
     calendar: {
       title: "Discovery call",
-      meta: "20 min · with Killian",
+      meta: "20 min · free · with Killian",
       loading: "Loading time slots…",
       noSlots: "No free slots this month",
       prevMonth: "Previous month",
