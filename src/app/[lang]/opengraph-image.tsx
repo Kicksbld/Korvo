@@ -6,7 +6,7 @@ import { BRAND, PERSON_NAME, loadSerifFont } from "@/lib/site";
 /* Carte OG générée au build (une par locale) — papier chaud, wordmark KORVO
    en serif, nom + tagline, filet sage. Voir docs/plans/03-seo.md. */
 
-export const alt = "Korvo — Killian Boularand";
+export const alt = "Korvo · Killian Boularand";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

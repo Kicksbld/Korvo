@@ -90,7 +90,12 @@ export function Hero({ t }: { t: ProContent["hero"] }) {
           alt=""
           width={1792}
           height={768}
-          sizes="(min-width: 780px) 100vw, 780px"
+          // Performance mobile : sous 780 px, la gravure (780 px de large,
+          // décorative, à 95 %) se contente de la version 1200 px en qualité 60
+          // au lieu de 1920 px (≈ 210 Ko), et passe après la photo.
+          sizes="(min-width: 780px) 100vw, 620px"
+          quality={60}
+          fetchPriority="low"
           className={cx(
             "engraving pointer-events-none absolute bottom-0 left-1/2 h-auto w-[max(780px,100%)] max-w-none -translate-x-1/2 translate-y-[13%] opacity-95",
             "[mask-image:linear-gradient(to_bottom,transparent,black_22%,black_76%,transparent_87%)]",

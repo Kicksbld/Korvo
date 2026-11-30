@@ -3,11 +3,11 @@ import type { Dictionary } from "@/i18n/types";
 /* Draft translation — first pass, ready to review/refine before shipping. */
 const en: Dictionary = {
   meta: {
-    title: "Killian Boularand · Maker & tech enthusiast",
+    title: "Killian Boularand · Developer, designer and maker",
     description:
-      "Versatile maker: web development, interface design, 3D printing and hardware. Based in Haute-Savoie, France, looking for an apprenticeship.",
-    tagline: "Maker, passionate about tech and innovation",
-    jobTitle: "Maker",
+      "Background and projects of Killian Boularand, independent developer and designer between Annecy and Geneva: web, interfaces, 3D printing and hardware.",
+    tagline: "Background and projects · Annecy, Geneva",
+    jobTitle: "Independent developer and designer",
   },
   header: {
     brand: "Korvo",
@@ -23,12 +23,13 @@ const en: Dictionary = {
       photographie: "Photography",
       contact: "Contact",
     },
-    available: "Open to an apprenticeship",
+    available: "Available for new projects",
     cvLink: "My résumé online ↗",
+    proLink: "Business services ↗",
   },
   hero: {
     greeting: "Hey, I'm Killian 👋",
-    available: "Open to an apprenticeship!",
+    available: "Available for new projects!",
     title: [
       { text: "Maker, " },
       { text: "passionate about tech and innovation", accent: true },
@@ -146,12 +147,12 @@ const en: Dictionary = {
     tournantEyebrow: "The spark",
     heading: "Learning by building a business",
     paragraph:
-      "Dev work opened the door to entrepreneurship and the reality of running a company: clients, deadlines, products that go live. I want to keep learning on the job, as part of a team.",
+      "Dev work opened the door to entrepreneurship and the reality of running a company: clients, deadlines, products that go live.",
     link: "My full journey & résumé on Obrado →",
     timeline: [
       {
         period: "Nov 2025 → Jun 2026",
-        title: "ControlResell · Frontend apprenticeship",
+        title: "ControlResell · Frontend developer",
         description:
           "Responsible for the evolution of the React Web & React Native frontend: product consistency, user experience, code architecture.",
         images: ["ControlResell, web interface", "ControlResell, mobile app"],
@@ -246,9 +247,9 @@ const en: Dictionary = {
   },
   contact: {
     sectionLabel: "Contact",
-    headingLine1: "Interested in my profile?",
+    headingLine1: "Got a project in mind?",
     headingLine2: "Let's write what's next.",
-    paragraph: "Looking for an apprenticeship, available from October 19, 2026, every other week.",
+    paragraph: "I work independently between Annecy and Geneva. For a website, an automation or an AI assistant, my offers are on pro.korvo-studio.fr.",
     ctaContact: "Get in touch →",
     ctaCv: "My full résumé →",
   },

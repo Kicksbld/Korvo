@@ -333,6 +333,16 @@ Charge le skill claude-api. Branche pro/05-assistant. Commence par me faire tran
 - Audit d'accessibilité final (skill `audit` possible).
 - Vercel : ajout du domaine `pro.korvo-studio.fr`, DNS, HTTPS, vérification du proxy en production.
 
+**Avancement (30/11/2026) :**
+- Fait : métadonnées par langue (`src/app/pro/seo.ts`), image d'aperçu « Le lac » avec la photo en arche (fichiers statiques `public/pro/og/{fr,en}.jpg`, régénérés par `node scripts/og-images.mjs` depuis `scripts/og/pro.html`), `ProfessionalService` en JSON-LD, page `mentions-legales` (FR / EN, non indexée, textes dans `content/legal.ts`), `robots.txt` et `sitemap.xml` propres au sous-domaine (réécrits par le proxy vers `/pro/robots.txt` et `/pro/sitemap.xml`), `/pro/design-system` supprimée, page pro désormais indexable.
+- **Portfolio, décision du 30/11 (option B) :** il reste indexé mais sert la page pro : titre et description sans « alternance », lien « Mes offres pro ↗ » dans l'en-tête et le sommaire, `worksFor` dans le JSON-LD `Person` qui pointe vers le `ProfessionalService`. Son image d'aperçu reste dans sa propre DA (règle 5), avec la nouvelle accroche.
+- **Portfolio sans alternance (30/11) :** pastille « Disponible pour de nouveaux projets », contact « Un projet en tête ? » qui renvoie vers la page pro, poste ControlResell renommé « Développeur frontend », phrase « apprendre au sein d'une équipe » retirée. Mentions légales : Korvo est le nom sous lequel Killian présente son travail, pas un nom commercial.
+- **Favicon commun aux deux sites (30/11) : « La Tournette »**, le sommet au toit plat de la gravure du lac et son reflet. Source `scripts/icons/tournette.svg`, formats générés par `node scripts/favicons.mjs` (`icon.svg`, `favicon.ico` 16/32/48, `apple-icon.png` 180). L'ancienne icône (photo) est supprimée.
+- **Plus de tiret cadratin (—) dans les textes visibles ni dans les titres** (décision du 30/11), y compris dans les réponses de l'assistant (consigne de style).
+- **Performance (30/11), Lighthouse mobile en local (production) :** page pro 90-91 (LCP 3,5 s simulé), accessibilité, bonnes pratiques et SEO à 100 ; portfolio 100 / 100 / 100 / 100. Gains : gravure du lac servie en 1200 px qualité 60 et en priorité basse sur mobile (210 → 70 Ko), grain en tuile de 256 px (60 → 22 Ko, contraste conservé), Fraunces auto-hébergée figée en 400 + WONK 1 (`src/app/pro/fonts/`, 67 → 35 Ko), Caveat réduite aux lettres des annotations (48 → 17 Ko). Le reste du poids est React et le moteur de Next (≈ 115 Ko compressés), incompressible. À remesurer sur l'URL en ligne.
+- **Accessibilité (30/11) :** un seul `h1` par page, titres dans l'ordre, toutes les images avec un texte alternatif, liens externes en `noopener`, lien d'évitement « Aller au contenu » ajouté. Portfolio : contraste du copyright corrigé (4,18 → 4,7:1).
+- Reste (manuel, Killian) : Vercel (domaine `pro.korvo-studio.fr`, variables d'environnement), DNS, vérification des aperçus sur WhatsApp, LinkedIn et iMessage, Search Console pour le sous-domaine, QR code de la carte de visite.
+
 **Terminé quand :**
 - la page est en ligne sur le sous-domaine, le portfolio est intact ;
 - l'aperçu du lien est correct sur WhatsApp, LinkedIn et iMessage ;
@@ -359,6 +369,6 @@ Branche pro/06-lancement. Ne touche pas au comportement du portfolio.
 | Numéro WhatsApp et adresse e-mail pro | 4 | à fournir |
 | Compte API Anthropic + plafond de dépense | 5 | clé fournie ; plafond à confirmer ; `ANTHROPIC_API_KEY` et `RESEND_API_KEY` à ajouter dans Vercel |
 | Moyen d'envoi du résumé de l'assistant | 5 | tranché : e-mail via Resend, domaine `notif.korvo-studio.fr` vérifié |
-| SIRET, informations des mentions légales | 6 | SIRET saisi dans Figma, reste à compléter |
+| SIRET, informations des mentions légales | 6 | fourni (avis INSEE, 30/11/2026) |
 | Accès DNS de `korvo-studio.fr` | 6 | — |
 | Licence web de The Seasons (optionnel, sinon Fraunces reste) | n'importe quand | non prévu |

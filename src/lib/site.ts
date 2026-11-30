@@ -4,6 +4,8 @@
 export const SITE_URL = "https://korvo-studio.fr";
 export const SITE_NAME = "Korvo";
 export const PERSON_NAME = "Killian Boularand";
+/** Page pro (offres aux entreprises), servie sur son sous-domaine. */
+export const PRO_SITE_URL = "https://pro.korvo-studio.fr";
 
 /* Teintes de marque reprises de korvo-tokens.css — dupliquées ici car les
    images OG/icônes sont rendues hors DOM (satori) et ne lisent pas le CSS. */

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Gabarit de l'image d'aperçu (Open Graph) de la page pro, 1200 × 630.
+     Piste 1 « Le lac », validée le 30/11/2026 : titre centré, paysage du lac
+     gravé, photo en arche au centre bas. Rendu par scripts/og-images.mjs
+     (?lang=fr ou ?lang=en) vers public/pro/og/{fr,en}.jpg. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0..100,0..1&family=Source+Sans+3:wght@400;600&display=block">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .og {
+    position: relative; width: 1200px; height: 630px; overflow: hidden; isolation: isolate;
+    background: #f7f5ee; font-family: "Source Sans 3", sans-serif;
+  }
+  /* Papier texturé : papier en multiply (90 %) + grain en overlay (8 %), comme paper-texture. */
+  .og::before, .og::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .og::before { background: url("../../public/pro/textures/papier.webp") center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.9; }
+  .og::after { background: url("../../public/pro/textures/grain.webp") top left / 256px repeat; mix-blend-mode: overlay; opacity: 0.08; }
+  .lac {
+    position: absolute; z-index: -1; left: 0; bottom: -88px; width: 1200px; height: 514px;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 34%);
+  }
+  .txt { position: absolute; left: 0; right: 0; top: 42px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .display { font-family: "Fraunces", serif; font-weight: 400; font-variation-settings: "SOFT" 0, "WONK" 1; font-optical-sizing: auto; margin: 0; }
+  .logo { font-size: 26px; line-height: 1; letter-spacing: 0.14em; color: #000; }
+  h1 { font-size: 64px; line-height: 68px; letter-spacing: -0.025em; margin-top: 22px; color: #000; }
+  p { margin: 12px 0 0; font-size: 23px; line-height: 1.3; color: #33322e; }
+  .arch {
+    position: absolute; left: 474px; top: 300px; width: 252px; height: 350px;
+    border-radius: 126px 126px 0 0; overflow: hidden;
+    box-shadow: 0 20px 40px rgb(51 41 20 / 0.18);
+  }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; }
+  [data-lang] { display: none; }
+  html[lang="fr"] [data-lang="fr"], html[lang="en"] [data-lang="en"] { display: inline; }
+</style>
+<script>
+  document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
+</script>
+</head>
+<body>
+  <div class="og">
+    <img class="lac" src="../../public/pro/gravures/lac-encre.webp" alt="">
+    <div class="txt">
+      <div class="display logo">KORVO</div>
+      <h1 class="display">
+        <span data-lang="fr">Votre entreprise,<br>à l'heure de l'IA.</span>
+        <span data-lang="en">Your business,<br>in the age of AI.</span>
+      </h1>
+      <p>
+        <span data-lang="fr">Sites internet, automatisations et assistants IA · Annecy, Genève</span>
+        <span data-lang="en">Websites, automations and AI assistants · Annecy, Geneva</span>
+      </p>
+    </div>
+    <div class="arch"><img src="../../public/pro/photos/killian-hero.webp" alt=""></div>
+  </div>
+</body>
+</html>
