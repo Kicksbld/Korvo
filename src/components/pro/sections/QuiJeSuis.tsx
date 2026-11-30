@@ -3,6 +3,7 @@ import type { ProContent } from "@/app/pro/content/types";
 import { Button } from "../Button";
 import { Container } from "../Container";
 import { cx } from "../cx";
+import { ArrowUpRightIcon } from "../icons";
 import { Section } from "../Section";
 import { Words } from "../Words";
 
@@ -64,7 +65,27 @@ export function QuiJeSuis({ t, ctaHref }: { t: About; ctaHref: string }) {
           <ul className="order-4 flex w-full flex-col gap-1.5 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-6 xl:contents">
             {t.milestones.map((m, i) => (
               <li key={m.title} className={cx("flex flex-col gap-1.5 xl:absolute xl:w-[360px]", MILESTONE_POS[i])}>
-                <h3 className="display text-[22px] leading-7 tracking-[-0.01em] md:text-2xl md:leading-[30px]">{m.title}</h3>
+                <h3 className="display text-[22px] leading-7 tracking-[-0.01em] md:text-2xl md:leading-[30px]">
+                  {m.href ? (
+                    /* Lien externe (Obrado) : surligné ocre clair, souligné, flèche ↗. */
+                    <a
+                      href={m.href}
+                      target="_blank"
+                      rel="noopener"
+                      className={cx(
+                        "-mx-1 inline-flex items-center gap-1 rounded-[4px] bg-ochre-soft px-1.5",
+                        "underline decoration-ochre decoration-1 underline-offset-[5px] transition-colors",
+                        "hover:bg-[#e5d2ab] hover:decoration-2 contrast-more:decoration-ink",
+                      )}
+                    >
+                      {m.title}
+                      <span className="sr-only"> {t.external}</span>
+                      <ArrowUpRightIcon size={18} className="text-ochre" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    m.title
+                  )}
+                </h3>
                 <p className="body-sm text-ink-2">{m.text}</p>
               </li>
             ))}

@@ -112,6 +112,8 @@ export interface ProContent {
     photoCaption: string;
     /** Les 4 repères : haut gauche, bas gauche, haut droite, bas droite (desktop). */
     milestones: [Milestone, Milestone, Milestone, Milestone];
+    /** Précision pour les lecteurs d'écran sur les liens externes. */
+    external: string;
     bio: string;
     cta: string;
   };
@@ -216,6 +218,8 @@ export interface AssistantContent {
 export interface Milestone {
   title: string;
   text: string;
+  /** Site du projet : le titre devient un lien externe surligné. */
+  href?: string;
 }
 
 export type Currency = "eur" | "chf";

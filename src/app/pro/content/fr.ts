@@ -262,10 +262,11 @@ const fr: ProContent = {
     photoCaption: "Killian, entre Annecy et Genève",
     milestones: [
       { title: "Depuis 2021", text: "Je conçois et je développe des sites et des outils." },
-      { title: "Obrado", text: "Cofondateur et responsable technique de ce logiciel en ligne." },
+      { title: "Obrado", href: "https://obrado.app", text: "Cofondateur et responsable technique de ce logiciel en ligne." },
       { title: "Startup Weekend", text: "Nominé à l'édition d'Annecy 2025." },
       { title: "Pôle digital", text: "En agence de communication en Haute-Savoie : sites web et automatisation IA." },
     ],
+    external: "(nouvel onglet)",
     bio: "Développeur avant tout, avec une vraie touche design : je dessine les maquettes et je construis ce qu'il y a derrière. Basé entre Annecy et Genève, c'est moi que vous avez au bout du fil, du premier appel au suivi.",
     cta: "Réserver un appel avec moi",
   },

@@ -257,10 +257,11 @@ const en: ProContent = {
     photoCaption: "Killian, between Annecy and Geneva",
     milestones: [
       { title: "Since 2021", text: "I design and build websites and tools." },
-      { title: "Obrado", text: "Co-founder and technical lead of this online software." },
+      { title: "Obrado", href: "https://obrado.app", text: "Co-founder and technical lead of this online software." },
       { title: "Startup Weekend", text: "Nominated at the 2025 Annecy edition." },
       { title: "Digital team", text: "At a communication agency in Haute-Savoie: websites and AI automation." },
     ],
+    external: "(opens in a new tab)",
     bio: "A developer first, with a real eye for design: I draw the mockups and build what's behind them. Based between Annecy and Geneva, I'm the one you talk to, from the first call to ongoing support.",
     cta: "Book a call with me",
   },
