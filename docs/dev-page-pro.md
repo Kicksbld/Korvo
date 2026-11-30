@@ -1,7 +1,7 @@
 # Plan de développement — Page pro Korvo (`pro.korvo-studio.fr`)
 
 > **Rôle de ce document :** découper le développement de la page pro en **6 phases**, chacune menée dans **une conversation séparée**. Chaque phase a son objectif, ce qu'il faut lire, ce qu'elle livre, ce qu'elle ne fait pas, ses critères de fin et un **prompt de démarrage** prêt à coller.
-> **Statut :** maquette v2 validée (27/11/2026). Développement pas encore commencé.
+> **Statut :** phases 1 à 6 livrées. Page en ligne sur `pro.korvo-studio.fr` depuis le 30/11/2026 (PR #6). Ce qui reste à faire est listé en §6.
 
 ---
 
@@ -341,7 +341,8 @@ Charge le skill claude-api. Branche pro/05-assistant. Commence par me faire tran
 - **Plus de tiret cadratin (—) dans les textes visibles ni dans les titres** (décision du 30/11), y compris dans les réponses de l'assistant (consigne de style).
 - **Performance (30/11), Lighthouse mobile en local (production) :** page pro 90-91 (LCP 3,5 s simulé), accessibilité, bonnes pratiques et SEO à 100 ; portfolio 100 / 100 / 100 / 100. Gains : gravure du lac servie en 1200 px qualité 60 et en priorité basse sur mobile (210 → 70 Ko), grain en tuile de 256 px (60 → 22 Ko, contraste conservé), Fraunces auto-hébergée figée en 400 + WONK 1 (`src/app/pro/fonts/`, 67 → 35 Ko), Caveat réduite aux lettres des annotations (48 → 17 Ko). Le reste du poids est React et le moteur de Next (≈ 115 Ko compressés), incompressible. À remesurer sur l'URL en ligne.
 - **Accessibilité (30/11) :** un seul `h1` par page, titres dans l'ordre, toutes les images avec un texte alternatif, liens externes en `noopener`, lien d'évitement « Aller au contenu » ajouté. Portfolio : contraste du copyright corrigé (4,18 → 4,7:1).
-- Reste (manuel, Killian) : Vercel (domaine `pro.korvo-studio.fr`, variables d'environnement), DNS, vérification des aperçus sur WhatsApp, LinkedIn et iMessage, Search Console pour le sous-domaine, QR code de la carte de visite.
+- **Mise en ligne (30/11) :** PR #6 mergée, CNAME `pro` chez IONOS vers Vercel, certificat HTTPS actif, `korvo-studio.fr` en domaine principal. Lighthouse mobile sur les URL en ligne : pro FR 90, pro EN 99, portfolio 100 ; accessibilité, bonnes pratiques et SEO à 100 partout.
+- Reste : voir §6.
 
 **Terminé quand :**
 - la page est en ligne sur le sous-domaine, le portfolio est intact ;
@@ -370,5 +371,34 @@ Branche pro/06-lancement. Ne touche pas au comportement du portfolio.
 | Compte API Anthropic + plafond de dépense | 5 | clé fournie ; plafond à confirmer ; `ANTHROPIC_API_KEY` et `RESEND_API_KEY` à ajouter dans Vercel |
 | Moyen d'envoi du résumé de l'assistant | 5 | tranché : e-mail via Resend, domaine `notif.korvo-studio.fr` vérifié |
 | SIRET, informations des mentions légales | 6 | fourni (avis INSEE, 30/11/2026) |
-| Accès DNS de `korvo-studio.fr` | 6 | — |
+| Accès DNS de `korvo-studio.fr` | 6 | fait (CNAME `pro` vers Vercel, 30/11/2026) |
 | Licence web de The Seasons (optionnel, sinon Fraunces reste) | n'importe quand | non prévu |
+
+---
+
+## 6. Après la mise en ligne : à faire
+
+Cocher au fur et à mesure (`[x]`).
+
+### Killian (manuel)
+
+- [ ] **Vercel → Domains → `www.korvo-studio.fr` :** passer la redirection de 307 (temporaire) à 308 (permanente) vers `korvo-studio.fr`.
+- [ ] **Aperçus de lien :** envoyer `https://pro.korvo-studio.fr` sur WhatsApp et iMessage ; passer l'URL dans le LinkedIn Post Inspector (linkedin.com/post-inspector). Si WhatsApp garde un ancien aperçu, renvoyer le lien avec `?v=1`.
+- [ ] **Search Console :** ajouter `pro.korvo-studio.fr` (inutile si une propriété « Domaine » `korvo-studio.fr` existe déjà), soumettre `https://pro.korvo-studio.fr/sitemap.xml`, demander la réindexation de `https://korvo-studio.fr/` (nouvelle description sans « alternance »).
+- [ ] **Assistant en production :** poser une question et s'envoyer une fiche. Vérifie `ANTHROPIC_API_KEY`, `RESEND_API_KEY` et les variables Upstash dans Vercel.
+- [ ] **Cal.com en production :** faire une réservation de test de bout en bout.
+- [ ] **Carte de visite :** le QR code pointe vers `https://pro.korvo-studio.fr` et la page s'ouvre en moins de 2 s en 4G.
+- [ ] **Anthropic :** confirmer le plafond de dépense mensuel.
+- [ ] **Google Business Profile (recommandé) :** fiche « entreprise de services sans adresse », zones Annecy, Haute-Savoie, Genève.
+
+### Claude (prochaine conversation)
+
+- [ ] **Refonte de l'image d'aperçu (Open Graph) du portfolio :** proposer plusieurs pistes en artifact, au format réel 1200 × 630, en FR et en EN, comme pour la page pro. Uniquement le portfolio (`korvo-studio.fr`), pas la page pro. Rester dans la DA du portfolio (`korvo-tokens.css`, Cormorant Garamond, papier, sauge) : aucun élément de la DA pro (gravures, Fraunces, déchirures), règle 5 du §0. Image actuelle : `src/app/[lang]/opengraph-image.tsx` (KORVO, filet sauge, nom, accroche « Parcours et projets · Annecy, Genève »). Pas de tiret cadratin. Une fois la piste choisie, l'implémenter (fichier statique ou `next/og`, sous 300 Ko).
+
+Prompt de démarrage :
+```
+Refonte de l'image Open Graph du portfolio Korvo (korvo-studio.fr, pas la page pro).
+Lis docs/dev-page-pro.md (§0 règle 5 et §6) et src/app/[lang]/opengraph-image.tsx.
+Propose plusieurs pistes en artifact (1200 × 630, FR et EN), dans la DA du portfolio.
+Branche portfolio/og.
+```
